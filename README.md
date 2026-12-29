@@ -6,9 +6,9 @@
 
 <br/>
 
-[![Live Site](https://img.shields.io/badge/WEBSITE-miheerjangale.co.in-FF8C00?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.miheerjangale.co.in)
-[![Current Role](https://img.shields.io/badge/AI_ENGINEER-Nutsovertech-5C1726?style=for-the-badge&logo=ruby&logoColor=white)](https://www.miheerjangale.co.in)
-[![CDAC Rank](https://img.shields.io/badge/AIR_23-CDAC_ACTS-2A1A15?style=for-the-badge&logo=target&logoColor=white)](https://www.miheerjangale.co.in)
+[![Live Site](https://img.shields.io/badge/WEBSITE-miheerjangale.co.in-FF8C00?style=for-the-badge&logo=google-chrome&logoColor=white)](https://miheerjangale.co.in)
+[![Current Role](https://img.shields.io/badge/AI_ENGINEER-Nutsovertech-5C1726?style=for-the-badge&logo=ruby&logoColor=white)](https://miheerjangale.co.in)
+[![CDAC Rank](https://img.shields.io/badge/AIR_23-CDAC_ACTS-2A1A15?style=for-the-badge&logo=target&logoColor=white)](https://miheerjangale.co.in)
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-miheer--jangale-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/miheer-jangale)
 [![GitHub](https://img.shields.io/badge/GITHUB-miheer2003-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/miheer2003)
 
@@ -28,7 +28,7 @@
 
 **An ultra-responsive, highly interactive 3D personal portfolio engineered with React 18, TypeScript, Three.js, Canvas 2D, and GSAP. Blends creative WebGL visuals, real-time terminal emulation, physical keycap interactions, and 60 FPS momentum scrolling.**
 
-[Explore Live Experience 🌐](https://www.miheerjangale.co.in) • [Launch In-Browser Terminal 💻](#-in-browser-developer-terminal) • [Explore Projects 📁](#-featured-engineering-work) • [Architecture ⚡](#-performance--engineering-feats)
+[Explore Live Experience 🌐](https://miheerjangale.co.in) • [Launch In-Browser Terminal 💻](#-in-browser-developer-terminal) • [Explore Projects 📁](#-featured-engineering-work) • [Architecture ⚡](#-performance--engineering-feats)
 
 </div>
 
@@ -36,7 +36,7 @@
 
 ## 🌟 Executive Overview
 
-This repository houses the complete source code for **[miheerjangale.co.in](https://www.miheerjangale.co.in)**. Engineered to eliminate static resume monotony, this portfolio acts as a living showcase of high-concurrency systems, AI agent workflows, and tactile visual computing.
+This repository houses the complete source code for **[miheerjangale.co.in](https://miheerjangale.co.in)**. Engineered to eliminate static resume monotony, this portfolio acts as a living showcase of high-concurrency systems, AI agent workflows, and tactile visual computing.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────┐
@@ -257,7 +257,7 @@ Generates a minified, tree-shaken, and production-optimized bundle inside the `d
 *AI Engineer · Full-Stack Systems Builder*  
 Pune, Maharashtra, India
 
-[![Website](https://img.shields.io/badge/Website-miheerjangale.co.in-FF8C00?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.miheerjangale.co.in)
+[![Website](https://img.shields.io/badge/Website-miheerjangale.co.in-FF8C00?style=for-the-badge&logo=google-chrome&logoColor=white)](https://miheerjangale.co.in)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-miheer--jangale-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/miheer-jangale)
 [![GitHub](https://img.shields.io/badge/GitHub-miheer2003-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/miheer2003)
 [![Email](https://img.shields.io/badge/Email-miheerjangale7@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:miheerjangale7@gmail.com)

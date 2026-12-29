@@ -4,7 +4,7 @@
 
 ## Links
 
-- [Portfolio](https://www.miheerjangale.co.in/): projects, experience, stack, certifications and contact
+- [Portfolio](https://miheerjangale.co.in/): projects, experience, stack, certifications and contact
 - [GitHub](https://github.com/miheer2003): source code for the projects below
 - [LinkedIn](https://linkedin.com/in/miheer-jangale)
 - [Résumé](https://drive.google.com/file/d/1qq9yPUU2tygYuroMppPYi_-x5V9dt0Oe/view?usp=sharing)

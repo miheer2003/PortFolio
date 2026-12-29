@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.miheerjangale.co.in/sitemap.xml
+Sitemap: https://miheerjangale.co.in/sitemap.xml
