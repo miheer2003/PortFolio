@@ -33,6 +33,5 @@
   height: 64px;
   margin: -32px 0 0 -32px;
   border-color: transparent;
-  background: rgba(92, 23, 38, 0.1);
-  backdrop-filter: blur(2px);
+  background: rgba(92, 23, 38, 0.12);
 }

@@ -280,10 +280,16 @@ const AboutNet = () => {
       canvas.classList.add("is-ready");
     };
 
+    let hostDoc = { left: 0, top: 0, width: 1, height: 1 };
+    const measureHost = () => {
+      const r = host.getBoundingClientRect();
+      hostDoc = { left: r.left + window.scrollX, top: r.top + window.scrollY, width: r.width, height: r.height };
+    };
     const fit = () => {
       const w = host.clientWidth;
       const h = host.clientHeight;
       if (!w || !h) return;
+      measureHost();
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       const t = Math.tan((camera.fov * Math.PI) / 360);
@@ -328,27 +334,37 @@ const AboutNet = () => {
       const ease = 1 - Math.pow(0.94, dt * 60);
       yaw += (tYaw - yaw) * ease;
       pitch += (tPitch - pitch) * ease;
-      const r = host.getBoundingClientRect();
       const vh = window.innerHeight;
-      pose(gsap.utils.clamp(-1, 1, (r.top + r.height / 2 - vh / 2) / vh));
+      const top = hostDoc.top - window.scrollY;
+      pose(gsap.utils.clamp(-1, 1, (top + hostDoc.height / 2 - vh / 2) / vh));
 
       spawnAcc += dt * (2.4 + Math.abs(scrollV) * 0.35);
       while (spawnAcc > 1) {
         spawn();
         spawnAcc -= 1;
       }
-      if (fine && pointer.inside) probe(r);
+      if (fine && pointer.inside) {
+        probe({
+          left: hostDoc.left - window.scrollX,
+          top,
+          width: hostDoc.width,
+          height: hostDoc.height,
+        } as DOMRect);
+      }
       step(dt);
       draw();
     };
 
     const onPointer = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
+      const left = hostDoc.left - window.scrollX;
+      const top = hostDoc.top - window.scrollY;
+      const w = hostDoc.width;
+      const h = hostDoc.height;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      pointer.inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      tYaw = gsap.utils.clamp(-1, 1, (e.clientX - (r.left + r.width / 2)) / r.width) * 0.6;
-      tPitch = gsap.utils.clamp(-1, 1, (e.clientY - (r.top + r.height / 2)) / r.height) * 0.3;
+      pointer.inside = e.clientX >= left && e.clientX <= left + w && e.clientY >= top && e.clientY <= top + h;
+      tYaw = gsap.utils.clamp(-1, 1, (e.clientX - (left + w / 2)) / w) * 0.6;
+      tPitch = gsap.utils.clamp(-1, 1, (e.clientY - (top + h / 2)) / h) * 0.3;
     };
     const burst = () => {
       rings[0].forEach((n) => spawn(n));
@@ -382,6 +398,7 @@ const AboutNet = () => {
     let running = false;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) {
+        measureHost();
         lastY = window.scrollY;
         gsap.ticker.add(tick);
       }

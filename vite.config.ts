@@ -25,4 +25,15 @@ const localApi = (): Plugin => {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), localApi()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ["three"],
+          motion: ["gsap", "@gsap/react", "lenis"],
+          vendor: ["react", "react-dom"],
+        },
+      },
+    },
+  },
 });

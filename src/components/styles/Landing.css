@@ -16,7 +16,6 @@
 .glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(10px);
   will-change: transform;
 }
 .glow-cream {
@@ -143,6 +142,7 @@
 }
 .hero-photo.is-webgl .hero-photo-img {
   opacity: 0;
+  animation: none;
 }
 .hero-photo-canvas {
   position: absolute;

@@ -134,11 +134,11 @@ const HeroPortrait = ({ src, onReady }: { src: string; onReady: () => void }) =>
 
     let renderer: WebGLRenderer;
     try {
-      renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "default" });
     } catch {
       return; // no WebGL: the <img> fallback stays visible
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
     const scene = new Scene();
     const camera = new PerspectiveCamera(30, 1, 0.1, 50);
@@ -153,7 +153,7 @@ const HeroPortrait = ({ src, onReady }: { src: string; onReady: () => void }) =>
       uImgAspect: { value: 0.714 },
     };
     const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms, transparent: true });
-    const geometry = new PlaneGeometry(1, 1, 48, 48);
+    const geometry = new PlaneGeometry(1, 1, 24, 24);
     const mesh = new Mesh(geometry, material);
     scene.add(mesh);
 
@@ -161,6 +161,7 @@ const HeroPortrait = ({ src, onReady }: { src: string; onReady: () => void }) =>
     const target = { mx: 0.5, my: 0.5, hover: 0, tiltX: 0, tiltY: 0 };
     let visible = true;
     let disposed = false;
+    let frameDocTop = 0;
 
     const resize = () => {
       const cw = canvas.clientWidth;
@@ -176,12 +177,16 @@ const HeroPortrait = ({ src, onReady }: { src: string; onReady: () => void }) =>
       camera.updateProjectionMatrix();
       uniforms.uAspect.value = fw / fh;
       mesh.scale.set(fw / fh, 1, 1);
+      frameDocTop = frame.getBoundingClientRect().top + window.scrollY;
     };
     const ro = new ResizeObserver(resize);
     ro.observe(frame);
     resize();
 
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) frameDocTop = e.boundingClientRect.top + window.scrollY;
+    });
     io.observe(frame);
 
     // No pointer interaction: the portrait only animates on its own and with scroll.
@@ -200,8 +205,7 @@ const HeroPortrait = ({ src, onReady }: { src: string; onReady: () => void }) =>
       m.y += (target.my - m.y) * 0.08;
       uniforms.uHover.value += (target.hover - uniforms.uHover.value) * 0.06;
 
-      const r = frame.getBoundingClientRect();
-      const out = gsap.utils.clamp(0, 1, -r.top / window.innerHeight);
+      const out = gsap.utils.clamp(0, 1, -(frameDocTop - window.scrollY) / window.innerHeight);
       const idleY = fine ? 0 : Math.sin(time * 0.6) * 0.12;
       const idleX = fine ? 0 : Math.cos(time * 0.5) * 0.06;
       mesh.rotation.y += (target.tiltY + idleY - mesh.rotation.y) * 0.06;

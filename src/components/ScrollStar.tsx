@@ -52,22 +52,31 @@ const ScrollStar = () => {
     let lastScroll = window.scrollY;
     let spin = 0;
 
-    const tick = () => {
-      const docks = [...document.querySelectorAll<HTMLElement>("[data-star-dock]")]
+    // Cache dock coordinates in document space so tick() never forces layout.
+    let pts: { x: number; y: number; s: number }[] = [];
+    let home: number[] = [];
+    let vh = window.innerHeight;
+    let vw = window.innerWidth;
+
+    const measure = () => {
+      const sy = window.scrollY;
+      vh = window.innerHeight;
+      vw = window.innerWidth;
+      pts = [...document.querySelectorAll<HTMLElement>("[data-star-dock]")]
         .map((el) => el.getBoundingClientRect())
-        .filter((r) => r.width > 0);
-      if (!docks.length) return;
+        .filter((r) => r.width > 0)
+        .map((r) => ({
+          x: r.left + r.width / 2,
+          y: r.top + r.height / 2 + sy,
+          s: r.width / BASE,
+        }));
+      home = pts.map((p) => p.y - vh * FOCUS);
+    };
+
+    const tick = () => {
+      if (!pts.length) return;
 
       const sy = window.scrollY;
-      const vh = window.innerHeight;
-      const vw = window.innerWidth;
-      // Dock centres in document coordinates.
-      const pts = docks.map((r) => ({
-        x: r.left + r.width / 2,
-        y: r.top + r.height / 2 + sy,
-        s: r.width / BASE,
-      }));
-      const home = pts.map((p) => p.y - vh * FOCUS); // scroll at which each dock is home
 
       let tx: number;
       let ty: number;
@@ -110,6 +119,11 @@ const ScrollStar = () => {
       star.style.setProperty("--tilt", `${Math.max(-40, Math.min(40, v * 1.2)).toFixed(1)}deg`);
     };
 
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener("resize", measure, { passive: true });
+    document.fonts?.ready.then(measure);
+
     // Starts when the loader's star lands on the hero dock (same frame, above the loader),
     // or when loading ends without a hand-off.
     let started = false;
@@ -117,6 +131,7 @@ const ScrollStar = () => {
       if (started) return;
       started = true;
       if (handoff) star.classList.add("is-instant", "is-lift");
+      measure();
       tick();
       gsap.ticker.add(tick);
       star.classList.add("is-on");
@@ -124,6 +139,8 @@ const ScrollStar = () => {
     const onHandoff = () => startRef.current?.(true);
     window.addEventListener(STAR_HANDOFF, onHandoff);
     return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
       window.removeEventListener(STAR_HANDOFF, onHandoff);
       gsap.ticker.remove(tick);
       star.classList.remove("is-on", "is-instant", "is-lift");
